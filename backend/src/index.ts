@@ -1,14 +1,17 @@
-import cors from "cors";
-import express from "express";
+import { Elysia } from "elysia";
+import cors from "@elysiajs/cors";
 
-const app = express();
+const app = new Elysia();
 const PORT = process.env.PORT ?? 3000;
 
-app.use(cors({ origin: "http://localhost:5173" }));
-app.use(express.json());
-app.get("/api/health", (_req, res) => {
-  res.json({ ok: true });
+app.use(cors({
+  origin: "http://localhost:5173"
+}));
+
+app.get("/api/health", () => {
+  return { ok: true };
 });
-app.listen(PORT, () => {
-  console.log(`Server http://localhost:${PORT}`);
-});
+
+app.listen(PORT);
+
+console.log(`Server http://localhost:${PORT}`);

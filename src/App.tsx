@@ -15,10 +15,45 @@ import { showToast } from "./utils";
 import { GlobalQuickSaveHandler } from "./components/GlobalQuickSaveHandler";
 import type { Category, UUID } from "./types/user";
 import { isDarkMode } from "./utils/colorUtils";
+import { supabase } from "./lib/supabase";
+import { useState } from "react";
 
 function App() {
   const { user, setUser } = useContext(UserContext);
+
+  const [token, setToken] = useState<string | null>(null);
+  const [tasks, setTasks] = useState<any[]>([]);
+
   const systemTheme = useSystemTheme();
+    // ✅ 2. useEffect ใช้ได้หลังจาก declare แล้ว
+    useEffect(() => {
+      supabase.auth.getSession().then(({ data }) => {
+        setToken(data.session?.access_token ?? null);
+      });
+    }, []);
+  
+    useEffect(() => {
+      if (!token) return;
+  
+      fetch("http://localhost:3000/api/v1/tasks", {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      })
+        .then(res => res.json())
+        .then(data => {
+          setTasks(data);
+        });
+    }, [token]);
+  
+    useEffect(() => {
+      if (!tasks.length) return;
+  
+      setUser(prev => ({
+        ...prev,
+        tasks
+      }));
+    }, [tasks, setUser]);
 
   // Initialize user properties if they are undefined
   // this allows to add new properties to the user object without error

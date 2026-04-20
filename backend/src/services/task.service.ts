@@ -10,7 +10,7 @@ export const taskService = {
 
     if (error) throw error;
 
-    return data;
+    return data ?? [];
   },
 
   async createTask(userId: string, body: CreateTaskBody) {
@@ -21,7 +21,7 @@ export const taskService = {
 
     if (error) throw error;
 
-    return data;
+    return data?.[0];
   },
 
   async updateTask(id: string, body: UpdateTaskBody) {
@@ -29,7 +29,7 @@ export const taskService = {
 
     if (error) throw error;
 
-    return data;
+    return data?.[0];
   },
 
   async deleteTask(id: string) {

@@ -2,7 +2,7 @@ import { Elysia } from "elysia";
 import cors from "@elysiajs/cors";
 import healthRoutes from "./routes/health.route";
 import { taskRoutes } from "./routes/task.route";
-import { supabase } from "./config/supabase";
+import { auth } from "./middlewares/auth";
 
 const app = new Elysia()
 

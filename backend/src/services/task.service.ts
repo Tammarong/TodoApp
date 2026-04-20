@@ -36,7 +36,5 @@ export const taskService = {
     const { error } = await taskRepository.delete(id);
 
     if (error) throw error;
-
-    return { success: true };
   }
 };
